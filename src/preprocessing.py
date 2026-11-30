@@ -42,15 +42,19 @@ def convert_to_hsv(image_bgr):
     return cv2.cvtColor(image_bgr, cv2.COLOR_BGR2HSV)
 
 
-def preprocess_image(path, size=TARGET_SIZE, blur_kernel=5):
+def preprocess_array(image_bgr, size=TARGET_SIZE, blur_kernel=5):
     """
     Full preprocessing pipeline applied to every image:
-    load -> resize -> Gaussian blur -> HSV.
+    resize -> Gaussian blur -> HSV.
 
     Resizing comes first so the blur has the same effect on every image
     and the later steps run on fewer pixels.
     """
-    image = load_image(path)
-    image = resize_image(image, size)
+    image = resize_image(image_bgr, size)
     image = blur_image(image, blur_kernel)
     return convert_to_hsv(image)
+
+
+def preprocess_image(path, size=TARGET_SIZE, blur_kernel=5):
+    """Load an image from disk and run the full preprocessing pipeline."""
+    return preprocess_array(load_image(path), size, blur_kernel)
