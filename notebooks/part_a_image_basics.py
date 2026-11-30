@@ -32,7 +32,7 @@ print(f"Pixel at row {row}, col {col} (B, G, R):", image_bgr[row, col])
 
 # Matplotlib expects R, G, B order, so we convert before displaying.
 image_rgb = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB)
-print(f"Same pixel after conversion (R, G, B):", image_rgb[row, col])
+print("Same pixel after conversion (R, G, B):", image_rgb[row, col])
 
 fig, axes = plt.subplots(1, 2, figsize=(10, 4))
 axes[0].imshow(image_bgr)
